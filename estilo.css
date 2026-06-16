@@ -1,0 +1,264 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: arial;
+    background-color: #050505;
+    font-size: 12 pt;
+}
+
+.cabecera{
+    background-color: rgb(0, 0, 0);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: linear-gradient(to right, #6E6262, #ffffff);
+}
+
+.menu{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo{
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.botones{
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.enlaces{
+    text-decoration: none;
+    color: rgb(0, 0, 0);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+.enlaces:hover{
+    color: rgb(229, 0, 0);
+    padding: 5px;
+    font-weight: 500;
+}
+.logo-img {
+    height: 40px; /* Ajusta este valor según el alto que desees para tu cabecera */
+    width: auto;  /* Esto mantiene la proporción original de tu logo para que no se deforme */
+    display: block;
+}
+/* --- ESTILOS DEL CARRITO --- */
+.carrito-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.carrito-img {
+    height: 22px; /* Ajusta este tamaño para que combine con la altura de tus textos */
+    width: auto;  /* Mantiene la proporción para que no se deforme */
+    display: block;
+}
+.enlace-sesion {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espacio de separación entre el icono y el texto */
+}
+
+.user-img {
+    height: 22px; /* Altura idéntica al texto y al carrito para mantener simetría */
+    width: auto;  /* Evita que la imagen se estire o se deforme */
+    display: block;
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 80vh; /* Controla la altura del banner (80% de la pantalla) */
+    background-color: #000000;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding-left: 8%; /* Alineación del contenido a la izquierda según el diseño */
+    margin-top: 72px; /* Margen exacto para que no se monte bajo tu cabecera fija */
+}
+
+/* Contenedor de las imágenes con animación fluida */
+.slider-backgrounds {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.slide-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    /* Ejecuta la secuencia de transición automática de 15 segundos en bucle */
+    animation: secuenciaSlider 15s infinite ease-in-out;
+}
+
+/* Tiempos de retraso para que las 3 imágenes alternen en orden */
+.slide-bg:nth-child(1) { animation-delay: 0s; }
+.slide-bg:nth-child(2) { animation-delay: 5s; }
+.slide-bg:nth-child(3) { animation-delay: 10s; }
+
+@keyframes secuenciaSlider {
+    0%, 8%, 100% { opacity: 1; }  /* Muestra la imagen activa */
+    33%, 92% { opacity: 0; }     /* Desvanece hacia la siguiente de fondo */
+}
+
+/* --- BLOQUE DE TEXTOS (Primer Plano) --- */
+.slider-content {
+    position: relative;
+    z-index: 5; /* Asegura que se posicione sobre las imágenes */
+    color: #ffffff;
+    max-width: 650px;
+}
+
+.slider-subtitle {
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+    margin-bottom: 12px;
+    color: #e0e0e0;
+}
+
+.slider-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: 0.5px;
+}
+
+/* Tu línea roja corporativa */
+.linea-decorativa-roja {
+    width: 150px;
+    height: 4px;
+    background-color: rgb(235, 0, 0); /* Mismo tono de rojo que usas en el hover */
+    margin: 18px 0;
+}
+
+.slider-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #cccccc;
+    margin-bottom: 35px;
+}
+
+/* --- BOTONES OVALADOS --- */
+.slider-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+/* Botón Izquierdo (Borde sutil) */
+.btn-slider-borde {
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 13px 28px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 30px; /* Transforma las esquinas en forma de cápsula */
+    transition: all 0.3s ease;
+}
+
+.btn-slider-borde:hover {
+    border-color: rgb(235, 0, 0);
+    color: rgb(235, 0, 0);
+}
+
+/* Botón Derecho (Sólido Gris Oscuro) */
+.btn-slider-solido {
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: #555353; /* Tono grisáceo tomado de tu wireframe */
+    padding: 13px 28px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 30px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-slider-solido:hover {
+    background-color: #3d3b3b;
+}
+
+/* --- PUNTOS INDICADORES DEL INFERIOR --- */
+.slider-dots {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 5;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    background-color: rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+}
+
+/* Sincronización del brillo de los puntos con el cambio de imagen */
+.dot:nth-child(1) { animation: iluminarDot1 15s infinite; }
+.dot:nth-child(2) { animation: iluminarDot2 15s infinite; }
+.dot:nth-child(3) { animation: iluminarDot3 15s infinite; }
+
+@keyframes iluminarDot1 {
+    0%, 33% { background-color: #ffffff; }
+    34%, 100% { background-color: rgba(255, 255, 255, 0.35); }
+}
+@keyframes iluminarDot2 {
+    0%, 33%, 67%, 100% { background-color: rgba(255, 255, 255, 0.35); }
+    34%, 66% { background-color: #ffffff; }
+}
+@keyframes iluminarDot3 {
+    0%, 66% { background-color: rgba(255, 255, 255, 0.35); }
+    67%, 99% { background-color: #ffffff; }
+}
+
+/* --- RESPONSIVIDAD PARA PANTALLAS MÓVILES --- */
+@media (max-width: 768px) {
+    .slider-container {
+        padding-left: 5%;
+        height: 60vh;
+    }
+    .slider-title {
+        font-size: 1.8rem;
+    }
+    .slider-text br {
+        display: none; /* Evita roturas de línea incómodas en pantallas pequeñas */
+    }
+    .slider-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
